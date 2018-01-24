@@ -2,8 +2,9 @@
 # i use a simple lamda fucntion for this
 import os
 
+
 def sort_files_numerically(full_path_to_files):
-    files = os.listdir(path_to_files)
+    files = os.listdir(full_path_to_files)
 
     # only care about jpg frames.
     for file in files:

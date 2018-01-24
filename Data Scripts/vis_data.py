@@ -1,15 +1,15 @@
-import cv2
-from PIL import Image, ImageDraw, ImageFont
-import numpy as np
-from read_ocr_and_lolesport_data import get_game_data_dict
-from paths import BASE_DATA_PATH
 import argparse
 import colorsys
-import random
-import numpy as np
 import os
+import random
 import re
 import time
+
+import cv2
+import numpy as np
+from paths import BASE_DATA_PATH
+from PIL import Image, ImageDraw, ImageFont
+# from read_ocr_and_lolesport_data import get_game_data_dict
 
 parser = argparse.ArgumentParser(description='Visualize npz cluster ground truth data (or game_data object)')
 parser.add_argument('--path', type=str, default='data_training_set_cluster_0.npz', help='path to npz cluster to visualize')
@@ -203,5 +203,6 @@ if __name__ == "__main__":
     # visualize_game_data(game_data, 'GAM_LZ_G_1_OCTOBER_6_2017')
 
     # TODO: allow for visualization of game_data as well!
+    # TODO: dataset_type, all_classes, refresh_rate are undefined names
     if dataset_type == 'npz':
         visualize_npz_data(path, all_classes, refresh_rate)

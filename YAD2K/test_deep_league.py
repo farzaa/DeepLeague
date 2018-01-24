@@ -4,21 +4,18 @@ import argparse
 import colorsys
 import imghdr
 import os
-from subprocess import call
 import random
+from subprocess import call
 
 import numpy as np
-from keras import backend as K
-from keras.models import load_model
-from PIL import Image, ImageDraw, ImageFont
 
 import cv2
-
-from yad2k.models.keras_yolo import yolo_eval, yolo_head
-
-from retrain_yolo import create_model
-
 import youtube_dl
+from keras import backend as K
+# from keras.models import load_model
+from PIL import Image, ImageDraw, ImageFont
+from retrain_yolo import create_model
+from yad2k.models.keras_yolo import yolo_eval, yolo_head
 
 parser = argparse.ArgumentParser(
     description='Run a YOLO_v2 style detection model on the LoL minimap. Choose')
@@ -62,7 +59,7 @@ parser.add_argument(
     '--champs_in_game',
     type=str,
     help='to help avoid bad predictions, tell DeepLeague the 10 champions in the game of the VOD you are passing',
-    default= "")
+    default="")
 
 subparsers = parser.add_subparsers(dest='subcommand')
 
@@ -124,7 +121,7 @@ champs_in_game = os.path.expanduser(args.champs_in_game)
 user_did_specify_champs = False
 
 if champs_in_game != "":
-    user_did_specify_champs = true
+    user_did_specify_champs = True
     champs_in_game = champs_in_game.split(" ")
 
 if args.subcommand == 'images':
@@ -136,13 +133,11 @@ if args.subcommand == 'npz':
 if args.subcommand == 'mp4':
     test_mp4_vod_path = os.path.expanduser(args.test_mp4_vod_path)
 
-
 if args.subcommand == 'youtube':
     test_youtube_link = os.path.expanduser(args.test_youtube_link)
     youtube_download_path = os.path.expanduser(args.youtube_download_path)
     start_time = os.path.expanduser(args.start_time)
     end_time = os.path.expanduser(args.end_time)
-
 
 if not os.path.exists(output_path):
     print('Creating output path {}'.format(output_path))
@@ -168,10 +163,10 @@ num_classes = len(class_names)
 num_anchors = len(anchors)
 # TODO: Assumes dim ordering is channel last
 model_output_channels = yolo_model.layers[-1].output_shape[-1]
-assert model_output_channels == num_anchors * (num_classes + 5), \
-    'Mismatch between model and given anchor and class sizes. ' \
-    'Specify matching anchors and classes with --anchors_path and ' \
-    '--classes_path flags.'
+assert model_output_channels == num_anchors * (num_classes + 5), (
+    'Mismatch between model and given anchor and class sizes. '
+    'Specify matching anchors and classes with --anchors_path and '
+    '--classes_path flags.')
 print('{} model, anchors, and classes loaded.'.format(model_path))
 
 # Check if model is fully convolutional, assuming channel last order.
@@ -276,14 +271,15 @@ def process_mp4(test_mp4_vod_path):
 
     # forward over to the frames you want to start reading from.
     # manually set this, fps * time in seconds you wanna start from
-    video.set(1, 0);
+    video.set(1, 0)
     success, frame = video.read()
     count = 0
     file_count = 0
     success = True
     fps = int(video.get(cv2.CAP_PROP_FPS))
     total_frame_count = int(video.get(cv2.CAP_PROP_FRAME_COUNT))
-    print("Loading video %d seconds long with FPS %d and total frame count %d " % (total_frame_count/fps, fps, total_frame_count))
+    print("Loading video %d seconds long with FPS %d and total frame count %d "
+          % (total_frame_count / fps, fps, total_frame_count))
 
     while success:
         success, frame = video.read()
@@ -294,7 +290,7 @@ def process_mp4(test_mp4_vod_path):
 
         # i save once every fps, which comes out to 1 frames per second.
         # i think anymore than 2 FPS leads to to much repeat data.
-        if count %  fps == 0:
+        if count % fps == 0:
             im = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
             im = Image.fromarray(im).crop((1625, 785, 1920, 1080))
             test_yolo(im, str(file_count) + '.jpg')
@@ -313,7 +309,6 @@ def _main():
 
             image = Image.open(os.path.join(test_images_path, image_file_name))
             test_yolo(image, image_file_name)
-
 
     if args.subcommand == 'npz':
         npz_obj = np.load(test_npz_path)

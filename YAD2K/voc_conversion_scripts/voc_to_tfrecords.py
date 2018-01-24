@@ -14,8 +14,8 @@ import xml.etree.ElementTree as ElementTree
 from datetime import datetime
 
 import numpy as np
-import tensorflow as tf
 
+import tensorflow as tf
 from voc_to_hdf5 import get_ids
 
 sets_from_2007 = [('2007', 'train'), ('2007', 'val')]
@@ -241,4 +241,5 @@ def _main(args):
 
 
 if __name__ == '__main__':
+    from sys import argv as args
     _main(parser.parse_args(args))
