@@ -4,8 +4,10 @@ import argparse
 import colorsys
 import imghdr
 import os
-from subprocess import call
+import subprocess
+import re
 import random
+import sys
 
 import numpy as np
 from tensorflow.keras import backend as K
@@ -144,8 +146,14 @@ if args.subcommand == 'mp4':
 if args.subcommand == 'youtube':
     test_youtube_link = os.path.expanduser(args.test_youtube_link)
     youtube_download_path = os.path.expanduser(args.youtube_download_path)
-    start_time = os.path.expanduser(args.start_time)
-    end_time = os.path.expanduser(args.end_time)
+    start_time = args.start_time
+    end_time = args.end_time
+
+    # Validate time format (HH:MM:SS)
+    time_pattern = re.compile(r'^\d{1,2}:\d{2}:\d{2}$')
+    if not time_pattern.match(start_time) or not time_pattern.match(end_time):
+        print("Error: Time format must be HH:MM:SS (e.g., 0:00:30)")
+        sys.exit(1)
 
 
 if not os.path.exists(output_path):
@@ -359,11 +367,27 @@ def _main():
         ydl_opts = {'outtmpl': youtube_download_path + '/' + 'vod_full.%(ext)s', 'format': '137'}
         with youtube_dl.YoutubeDL(ydl_opts) as ydl:
             ydl.download([test_youtube_link])
-        # TODO test this on other systems.
+        # Use secure subprocess call
         print("Calling ffmpeg to cut up video")
-        call(['ffmpeg', '-i', youtube_download_path + '/vod_full.mp4', '-ss', start_time, '-to', end_time, '-c', 'copy', youtube_download_path + '/vod.mp4'])
-        os.remove(youtube_download_path + '/vod_full.mp4')
-        print("Done with ffmpeg")
+        input_file = os.path.join(youtube_download_path, 'vod_full.mp4')
+        output_file = os.path.join(youtube_download_path, 'vod.mp4')
+
+        try:
+            result = subprocess.run(
+                ['ffmpeg', '-i', input_file, '-ss', start_time, '-to', end_time, '-c', 'copy', output_file],
+                check=True,
+                capture_output=True,
+                text=True
+            )
+            os.remove(input_file)
+            print("Done with ffmpeg")
+        except subprocess.CalledProcessError as e:
+            print(f"Error: ffmpeg failed with exit code {e.returncode}")
+            print(f"Error output: {e.stderr}")
+            sys.exit(1)
+        except FileNotFoundError:
+            print("Error: ffmpeg not found. Please install ffmpeg.")
+            sys.exit(1)
         process_mp4(youtube_download_path + '/vod.mp4')
 
     sess.close()
