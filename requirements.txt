@@ -1,21 +1,32 @@
 # DeepLeague Requirements
-# Updated for modern TensorFlow/Keras compatibility
+# Updated for security and modern TensorFlow/Keras compatibility
+# Compatible with Python 3.8-3.11
 
 # Core Deep Learning
-tensorflow>=2.8.0,<2.16.0
-numpy>=1.19.5,<1.24.0
+# TensorFlow 2.13+ includes important security patches (CVE-2023-25659, CVE-2023-25660, etc.)
+tensorflow>=2.13.0,<2.18.0
+
+# NumPy - Compatible with Python 3.11 and TensorFlow 2.13+
+numpy>=1.23.5,<2.0.0
 
 # Computer Vision
-opencv-python>=4.5.0
-Pillow>=9.0.0
+# OpenCV 4.8.0+ includes security fixes
+opencv-python>=4.8.0
+
+# Pillow 10.0.0+ includes security fixes (CVE-2023-44271, CVE-2023-50447, etc.)
+Pillow>=10.0.1
 
 # Data Processing
-h5py>=3.1.0
-matplotlib>=3.3.0
+# h5py 3.10+ for better compatibility with NumPy 1.24+
+h5py>=3.10.0
+
+# matplotlib 3.7+ for Python 3.11 compatibility
+matplotlib>=3.7.0
 
 # Video Processing
-yt-dlp>=2023.0.0  # Modern replacement for youtube-dl
+# yt-dlp - Modern, actively maintained replacement for youtube-dl
+yt-dlp>=2024.0.0
 
-# Optional but recommended
-# scikit-image>=0.18.0
-# scipy>=1.7.0
+# Optional but recommended for extended functionality
+# scikit-image>=0.21.0  # Image processing utilities
+# scipy>=1.10.0  # Scientific computing

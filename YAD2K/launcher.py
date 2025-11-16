@@ -45,6 +45,13 @@ def test_youtube_vod(youtube_url, start_time="0:00:00", end_time="0:01:00", outp
     print(f"   Time range: {start_time} to {end_time}")
     print(f"   Output directory: {output_dir}\n")
 
+    # Validate time format
+    import re
+    time_pattern = re.compile(r'^\d{1,2}:\d{2}:\d{2}$')
+    if not time_pattern.match(start_time) or not time_pattern.match(end_time):
+        print("❌ Error: Time format must be HH:MM:SS (e.g., 0:00:30)")
+        sys.exit(1)
+
     cmd = [
         sys.executable,
         "test_deep_league.py",
@@ -56,13 +63,24 @@ def test_youtube_vod(youtube_url, start_time="0:00:00", end_time="0:01:00", outp
         "-end", end_time
     ]
 
-    subprocess.run(cmd)
+    try:
+        result = subprocess.run(cmd, check=True)
+    except subprocess.CalledProcessError as e:
+        print(f"\n❌ Error: Process failed with exit code {e.returncode}")
+        sys.exit(1)
+    except KeyboardInterrupt:
+        print("\n\n⚠️  Interrupted by user")
+        sys.exit(130)
 
 def test_mp4_file(mp4_path, output_dir="output"):
     """Test DeepLeague on a local MP4 file"""
     if not os.path.exists(mp4_path):
         print(f"❌ Error: MP4 file not found: {mp4_path}")
-        return
+        sys.exit(1)
+
+    # Validate file is actually an MP4
+    if not mp4_path.lower().endswith(('.mp4', '.MP4')):
+        print(f"⚠️  Warning: File doesn't have .mp4 extension: {mp4_path}")
 
     print(f"\n🎬 Testing on MP4 file: {mp4_path}")
     print(f"   Output directory: {output_dir}\n")
@@ -72,16 +90,27 @@ def test_mp4_file(mp4_path, output_dir="output"):
         "test_deep_league.py",
         "-out", output_dir,
         "mp4",
-        "-mp4", mp4_path
+        "-mp4", os.path.abspath(mp4_path)
     ]
 
-    subprocess.run(cmd)
+    try:
+        result = subprocess.run(cmd, check=True)
+    except subprocess.CalledProcessError as e:
+        print(f"\n❌ Error: Process failed with exit code {e.returncode}")
+        sys.exit(1)
+    except KeyboardInterrupt:
+        print("\n\n⚠️  Interrupted by user")
+        sys.exit(130)
 
 def test_images_folder(images_path, output_dir="output"):
     """Test DeepLeague on a folder of images"""
     if not os.path.exists(images_path):
         print(f"❌ Error: Images folder not found: {images_path}")
-        return
+        sys.exit(1)
+
+    if not os.path.isdir(images_path):
+        print(f"❌ Error: Path is not a directory: {images_path}")
+        sys.exit(1)
 
     print(f"\n🖼️  Testing on images folder: {images_path}")
     print(f"   Output directory: {output_dir}\n")
@@ -91,10 +120,17 @@ def test_images_folder(images_path, output_dir="output"):
         "test_deep_league.py",
         "-out", output_dir,
         "images",
-        "-images", images_path
+        "-images", os.path.abspath(images_path)
     ]
 
-    subprocess.run(cmd)
+    try:
+        result = subprocess.run(cmd, check=True)
+    except subprocess.CalledProcessError as e:
+        print(f"\n❌ Error: Process failed with exit code {e.returncode}")
+        sys.exit(1)
+    except KeyboardInterrupt:
+        print("\n\n⚠️  Interrupted by user")
+        sys.exit(130)
 
 def interactive_mode():
     """Interactive mode for easy testing"""

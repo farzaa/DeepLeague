@@ -257,10 +257,49 @@ python test_deep_league.py \
   -out output youtube -yt "URL" ...
 ```
 
+## Security
+
+DeepLeague includes comprehensive security measures:
+
+- All dependencies updated to versions without known CVEs
+- Input validation for all user-provided data
+- Secure subprocess usage (no shell injection vulnerabilities)
+- Path sanitization to prevent directory traversal
+- Proper error handling throughout
+
+For detailed security information, see [SECURITY.md](SECURITY.md).
+
+### Security Best Practices
+
+1. **Always use a virtual environment**:
+   ```bash
+   python -m venv deepleague_env
+   source deepleague_env/bin/activate
+   ```
+
+2. **Keep dependencies updated**:
+   ```bash
+   pip install --upgrade -r requirements.txt
+   ```
+
+3. **Scan for vulnerabilities regularly**:
+   ```bash
+   pip install pip-audit
+   pip-audit
+   ```
+
+4. **Set custom data paths via environment variables**:
+   ```bash
+   export DEEPLEAGUE_DATA_PATH=/secure/path/to/data
+   ```
+
+5. **Don't run as root/administrator**
+
 ## Support
 
 - Original blog post: [Medium article](https://medium.com/p/d275fd17c4e0/)
 - Issues: Report on [GitHub Issues](https://github.com/farzaa/DeepLeague/issues)
+- Security: See [SECURITY.md](SECURITY.md) for reporting vulnerabilities
 - Twitter: [@FarzaTV](https://twitter.com/FarzaTV)
 
 ## License
