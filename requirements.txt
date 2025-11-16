@@ -1,0 +1,21 @@
+# DeepLeague Requirements
+# Updated for modern TensorFlow/Keras compatibility
+
+# Core Deep Learning
+tensorflow>=2.8.0,<2.16.0
+numpy>=1.19.5,<1.24.0
+
+# Computer Vision
+opencv-python>=4.5.0
+Pillow>=9.0.0
+
+# Data Processing
+h5py>=3.1.0
+matplotlib>=3.3.0
+
+# Video Processing
+yt-dlp>=2023.0.0  # Modern replacement for youtube-dl
+
+# Optional but recommended
+# scikit-image>=0.18.0
+# scipy>=1.7.0
