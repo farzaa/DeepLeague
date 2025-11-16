@@ -8,8 +8,8 @@ from subprocess import call
 import random
 
 import numpy as np
-from keras import backend as K
-from keras.models import load_model
+from tensorflow.keras import backend as K
+from tensorflow.keras.models import load_model
 from PIL import Image, ImageDraw, ImageFont
 
 import cv2
@@ -18,7 +18,10 @@ from yad2k.models.keras_yolo import yolo_eval, yolo_head
 
 from retrain_yolo import create_model
 
-import youtube_dl
+try:
+    import yt_dlp as youtube_dl
+except ImportError:
+    import youtube_dl
 
 parser = argparse.ArgumentParser(
     description='Run a YOLO_v2 style detection model on the LoL minimap. Choose')
@@ -257,7 +260,9 @@ def test_yolo(image, image_file_name):
         label = '{} {:.2f}'.format(predicted_class, score)
 
         draw = ImageDraw.Draw(image)
-        label_size = draw.textsize(label, font)
+        # Use textbbox instead of deprecated textsize
+        bbox = draw.textbbox((0, 0), label, font=font)
+        label_size = (bbox[2] - bbox[0], bbox[3] - bbox[1])
 
         top, left, bottom, right = box
         top = max(0, np.floor(top + 0.5).astype('int32'))

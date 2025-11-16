@@ -9,10 +9,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 import PIL
 import tensorflow as tf
-from keras import backend as K
-from keras.layers import Input, Lambda, Conv2D
-from keras.models import load_model, Model
-from keras.callbacks import TensorBoard, ModelCheckpoint, EarlyStopping
+from tensorflow.keras import backend as K
+from tensorflow.keras.layers import Input, Lambda, Conv2D
+from tensorflow.keras.models import load_model, Model
+from tensorflow.keras.callbacks import TensorBoard, ModelCheckpoint, EarlyStopping
 
 from yad2k.models.keras_yolo import (preprocess_true_boxes, yolo_body,
                                      yolo_eval, yolo_head, yolo_loss)
@@ -197,15 +197,25 @@ def _main(args):
     # custom data saved as a numpy file.
     # data = (np.load(data_path))
     # easy class to handle all the data
-    train_clusts = os.listdir('/media/student/DATA/clusters_cleaned/train/')
-    val_clusts = os.listdir('/media/student/DATA/clusters_cleaned/val/')
+
+    # Check for environment variable or use default paths
+    data_root = os.environ.get('DEEPLEAGUE_DATA_PATH', os.path.expanduser('~/DeepLeague_data'))
+    train_path = os.path.join(data_root, 'clusters_cleaned', 'train')
+    val_path = os.path.join(data_root, 'clusters_cleaned', 'val')
+
+    # Create directories if they don't exist
+    os.makedirs(train_path, exist_ok=True)
+    os.makedirs(val_path, exist_ok=True)
+
+    train_clusts = os.listdir(train_path) if os.path.exists(train_path) else []
+    val_clusts = os.listdir(val_path) if os.path.exists(val_path) else []
 
     train_clus_clean  = []
     val_clus_clean = []
     for folder_name in train_clusts:
-        train_clus_clean.append('/media/student/DATA/clusters_cleaned/train/' + folder_name)
+        train_clus_clean.append(os.path.join(train_path, folder_name))
     for folder_name in val_clusts:
-        val_clus_clean.append('/media/student/DATA/clusters_cleaned/val/' + folder_name)
+        val_clus_clean.append(os.path.join(val_path, folder_name))
 
     data = TrainingData(train_clus_clean, val_clus_clean)
 
