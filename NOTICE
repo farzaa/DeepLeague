@@ -1,0 +1,121 @@
+DeepLeague - Deep Learning for League of Legends Minimap Analysis
+==================================================================
+
+Copyright (c) 2017 Farza Majeed
+Copyright (c) 2024 DeepLeague Contributors
+
+This software is licensed under the MIT License.
+See LICENSE file for full license text.
+
+--------------------------------------------------------------------------------
+
+THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+
+This project incorporates components from the projects listed below. The
+original copyright notices and licenses under which we received such components
+are set forth below for informational purposes. We reserve all rights not
+expressly granted herein, whether by implication, estoppel, or otherwise.
+
+1. YAD2K (You Only Look Once, Darknet to Keras)
+   https://github.com/allanzelener/YAD2K
+
+   Copyright (c) 2017, Allan Zelener
+   MIT License
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to
+   deal in the Software without restriction, including without limitation the
+   rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+   sell copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+   FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+   IN THE SOFTWARE.
+
+2. Fira Mono Font
+   https://github.com/mozilla/Fira
+
+   Copyright (c) 2014, Mozilla Foundation
+   Copyright (c) 2014, Telefonica S.A.
+   SIL Open Font License, Version 1.1
+
+   This Font Software is licensed under the SIL Open Font License, Version 1.1.
+   See YAD2K/font/SIL Open Font License.txt for full license text.
+
+3. YOLO (You Only Look Once)
+   https://pjreddie.com/darknet/yolo/
+
+   The YOLO algorithm and pretrained weights are used under their respective
+   licenses for research and educational purposes.
+
+   Citation:
+   @article{redmon2016yolo9000,
+     title={YOLO9000: Better, Faster, Stronger},
+     author={Redmon, Joseph and Farhadi, Ali},
+     journal={arXiv preprint arXiv:1612.08242},
+     year={2016}
+   }
+
+--------------------------------------------------------------------------------
+
+DEPENDENCIES
+
+This software depends on the following third-party packages, each with their
+own license terms:
+
+- TensorFlow (Apache License 2.0)
+- NumPy (BSD License)
+- OpenCV (Apache License 2.0)
+- Pillow (HPND License)
+- matplotlib (PSF License)
+- h5py (BSD License)
+- yt-dlp (Unlicense)
+
+For complete license information, please refer to each package's documentation.
+
+--------------------------------------------------------------------------------
+
+TRADEMARKS
+
+League of Legends and all associated properties are trademarks or registered
+trademarks of Riot Games, Inc.
+
+This project is not endorsed by, affiliated with, maintained, authorized, or
+sponsored by Riot Games, Inc. or any of its affiliates.
+
+All product names, logos, and brands are property of their respective owners.
+
+--------------------------------------------------------------------------------
+
+DATASET
+
+The DeepLeague dataset contains 100,000+ labeled minimap images from League of
+Legends gameplay videos. The dataset is provided for educational and research
+purposes only.
+
+Dataset available at: https://archive.org/compress/DeepLeague100K
+
+--------------------------------------------------------------------------------
+
+DISCLAIMER
+
+This software is provided for educational and research purposes. Users are
+responsible for ensuring their use complies with all applicable laws,
+regulations, and terms of service.
+
+The authors and contributors make no warranties regarding the accuracy,
+reliability, or suitability of this software for any particular purpose.
+
+--------------------------------------------------------------------------------
+
+For questions or concerns regarding licensing, please contact the project
+maintainers through the GitHub repository:
+https://github.com/farzaa/DeepLeague

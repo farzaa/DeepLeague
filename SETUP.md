@@ -304,7 +304,14 @@ For detailed security information, see [SECURITY.md](SECURITY.md).
 
 ## License
 
-See the original repository for license information.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+DeepLeague builds upon [YAD2K](https://github.com/allanzelener/YAD2K) which is also MIT licensed.
+
+For third-party licenses and acknowledgments, see:
+- [LICENSE](LICENSE) - Main project license
+- [NOTICE](NOTICE) - Third-party notices and attributions
+- [CONTRIBUTORS.md](CONTRIBUTORS.md) - Project contributors
 
 ## Acknowledgments
 
