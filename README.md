@@ -9,6 +9,97 @@
 
 ![DeepLeague Demo](https://media.giphy.com/media/3ohc0PVVsgt578uBkA/giphy.gif)
 
+---
+
+## ⚠️ LEGAL DISCLAIMER & TERMS OF USE
+
+**READ THIS CAREFULLY BEFORE USING THIS SOFTWARE**
+
+### **Educational & Research Use Only**
+
+This software is provided **"AS IS"** for **EDUCATIONAL AND RESEARCH PURPOSES ONLY**. By using, downloading, or accessing this software, you agree to the following terms:
+
+### **Liability Disclaimer**
+
+- ❌ **NO WARRANTY**: This software is provided WITHOUT ANY WARRANTY of any kind, either express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, or non-infringement.
+
+- ❌ **NO LIABILITY**: The authors, contributors, and distributors of this software SHALL NOT be held liable for any damages, losses, legal issues, account suspensions, bans, or any other consequences arising from the use or misuse of this software.
+
+- ❌ **USER RESPONSIBILITY**: You are SOLELY RESPONSIBLE for how you use this software and for ensuring compliance with all applicable laws, terms of service, and regulations.
+
+### **Riot Games Terms of Service**
+
+- This software is NOT affiliated with, endorsed by, or sponsored by Riot Games.
+- League of Legends © Riot Games, Inc.
+- Users MUST comply with [Riot Games Terms of Service](https://www.riotgames.com/en/terms-of-service)
+- Using ANY automation in ranked/competitive play violates Riot's ToS and may result in **permanent account suspension**
+
+### **Intended Use**
+
+✅ **ALLOWED:**
+- Analyzing recorded game VODs (offline analysis)
+- Studying professional esports matches
+- Computer vision research and education
+- Creating coaching tools and analytics
+- Training AI models for research purposes
+- Educational demonstrations
+
+❌ **PROHIBITED:**
+- Using in ranked/competitive matchmaking
+- Gaining unfair advantages in live games
+- Automating gameplay actions
+- Violating Riot Games Terms of Service
+- Any form of cheating or unfair play
+- Commercial use without proper licensing
+
+### **Anti-Cheat Compliance**
+
+This software uses **PASSIVE computer vision** (screen analysis only):
+- ✅ Does NOT modify game files
+- ✅ Does NOT inject into game processes
+- ✅ Does NOT read game memory
+- ✅ Does NOT interact with game client
+- ✅ Works like screen recording software (OBS, etc.)
+
+**However**: Any automation used in live competitive play violates Riot's ToS, regardless of the technical method.
+
+### **Your Acknowledgment**
+
+By using this software, you acknowledge that:
+
+1. You have read and understood this disclaimer
+2. You will use this software responsibly and ethically
+3. You will NOT use this software to violate any Terms of Service
+4. You understand that the authors are NOT responsible for your actions
+5. You accept ALL risks associated with using this software
+6. You will comply with all applicable laws and regulations
+
+### **No Affiliation**
+
+- This is an INDEPENDENT, OPEN-SOURCE project
+- NOT affiliated with Riot Games, League of Legends, or any official entity
+- NOT endorsed or supported by any game company
+- Community-driven research and educational tool
+
+### **Modifications & Redistribution**
+
+- Licensed under MIT License (see LICENSE file)
+- You may modify and redistribute under the license terms
+- You MUST include this disclaimer in any redistribution
+- You accept full responsibility for any modifications
+
+### **Reporting Misuse**
+
+If you become aware of anyone misusing this software to cheat or violate Terms of Service, please report it to:
+- Riot Games Player Support
+- This project's maintainers (to remove/block the user)
+
+---
+
+**BY PROCEEDING, YOU AGREE TO ALL TERMS ABOVE. IF YOU DO NOT AGREE, DO NOT USE THIS SOFTWARE.**
+
+---
+
 ## 🚀 What's New in v2.0
 
 DeepLeague has been **completely modernized** from the ground up:
@@ -499,4 +590,57 @@ If this project helps you, please give it a star! ⭐
 
 **Built with ❤️ for the League of Legends community**
 
-*DeepLeague is not affiliated with or endorsed by Riot Games.*
+---
+
+## ⚖️ FINAL LEGAL NOTICE
+
+### **Disclaimer of Liability**
+
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS, COPYRIGHT HOLDERS, CONTRIBUTORS, OR DISTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+### **User Responsibility**
+
+BY USING THIS SOFTWARE, YOU ACKNOWLEDGE AND AGREE THAT:
+
+1. **You are solely responsible** for your use of this software
+2. **You will not hold the authors/contributors liable** for any consequences
+3. **You will comply** with all applicable laws and Terms of Service
+4. **You understand** that misuse may result in account bans or legal issues
+5. **You accept all risks** associated with using this software
+
+### **No Affiliation or Endorsement**
+
+- DeepLeague is **NOT affiliated with or endorsed by Riot Games**
+- League of Legends is a registered trademark of **Riot Games, Inc.**
+- This is an **independent, open-source research project**
+- The authors have **NO relationship** with Riot Games or any game company
+
+### **Prohibition Against Misuse**
+
+This software is **STRICTLY PROHIBITED** from being used for:
+- Cheating or gaining unfair advantages
+- Violating any game's Terms of Service
+- Automated gameplay in competitive modes
+- Any illegal or unethical purposes
+
+### **Educational Purpose Statement**
+
+This software is intended **EXCLUSIVELY** for:
+- **Educational purposes** - Learning computer vision and AI
+- **Research purposes** - Advancing esports analytics
+- **Personal analysis** - Reviewing your own recorded gameplay
+- **Coaching tools** - Helping players improve through VOD review
+
+### **Contact for Legal Concerns**
+
+If you have legal concerns about this software, please contact the maintainers through GitHub Issues.
+
+### **License**
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for full details.
+
+**BY USING THIS SOFTWARE, YOU AGREE TO ALL TERMS AND CONDITIONS STATED HEREIN.**
+
+---
+
+*DeepLeague © 2024 - Educational & Research Use Only - Not affiliated with or endorsed by Riot Games*
