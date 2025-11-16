@@ -1,0 +1,336 @@
+# DeepLeague Configuration File
+# Customize these settings for your use case
+
+# Model Settings
+model:
+  # Default model to use (yolov8n.pt, yolov8s.pt, yolov8m.pt, yolov11n.pt, etc.)
+  default: "yolov8s.pt"
+
+  # Path to custom trained model (if available)
+  custom_path: null
+
+  # Device to use (cuda:0, cpu, cuda:1, etc.)
+  device: "cuda:0"
+
+  # Confidence threshold (0.0-1.0)
+  confidence: 0.3
+
+  # IOU threshold for NMS (0.0-1.0)
+  iou_threshold: 0.5
+
+# Detection Settings
+detection:
+  # Minimap coordinates for 1080p (adjust if UI changes)
+  minimap_coords:
+    x1: 1620
+    y1: 780
+    x2: 1920
+    y2: 1080
+
+  # Expected video resolution
+  expected_resolution:
+    width: 1920
+    height: 1080
+
+  # FPS sampling (process every N frames)
+  fps_sample: 10
+
+  # Max frames to process (for limiting computation)
+  max_frames: 1000
+
+# Training Settings
+training:
+  # Default training parameters
+  epochs: 100
+  batch_size: 16
+  image_size: 640
+  learning_rate: 0.01
+
+  # Data augmentation
+  augmentation:
+    enabled: true
+    horizontal_flip: 0.5
+    brightness_contrast: 0.5
+    hue_saturation: 0.3
+
+  # Early stopping patience
+  patience: 50
+
+  # Workers for data loading
+  workers: 8
+
+  # Cache images in RAM (faster but uses more memory)
+  cache: false
+
+# Output Settings
+output:
+  # Default output directory
+  default_dir: "output"
+
+  # Save annotated images
+  save_images: true
+
+  # Save annotated videos
+  save_videos: true
+
+  # Save JSON detection data
+  save_json: true
+
+  # Image quality (0-100)
+  image_quality: 90
+
+  # Video codec (mp4v, avc1, etc.)
+  video_codec: "mp4v"
+
+# YouTube Download Settings
+youtube:
+  # Format to download (best, 1080p, 720p, etc.)
+  format: "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080][ext=mp4]/best"
+
+  # Download directory
+  download_dir: "output/youtube_downloads"
+
+  # Keep downloaded video after processing
+  keep_video: false
+
+# GUI Settings
+gui:
+  # Port for web interface
+  port: 7860
+
+  # Host (0.0.0.0 for public access, 127.0.0.1 for local only)
+  host: "0.0.0.0"
+
+  # Enable sharing (creates public URL)
+  share: false
+
+  # Theme (default, soft, monochrome, etc.)
+  theme: "soft"
+
+  # Enable queue for video processing
+  enable_queue: true
+
+# Champion Classes
+# Update this list as new champions are released
+champions:
+  - Aatrox
+  - Ahri
+  - Akali
+  - Akshan
+  - Alistar
+  - Amumu
+  - Anivia
+  - Annie
+  - Aphelios
+  - Ashe
+  - AurelionSol
+  - Azir
+  - Bard
+  - Belveth
+  - Blitzcrank
+  - Brand
+  - Braum
+  - Briar
+  - Caitlyn
+  - Camille
+  - Cassiopeia
+  - Chogath
+  - Corki
+  - Darius
+  - Diana
+  - Draven
+  - DrMundo
+  - Ekko
+  - Elise
+  - Evelynn
+  - Ezreal
+  - Fiddlesticks
+  - Fiora
+  - Fizz
+  - Galio
+  - Gangplank
+  - Garen
+  - Gnar
+  - Gragas
+  - Graves
+  - Gwen
+  - Hecarim
+  - Heimerdinger
+  - Hwei
+  - Illaoi
+  - Irelia
+  - Ivern
+  - Janna
+  - JarvanIV
+  - Jax
+  - Jayce
+  - Jhin
+  - Jinx
+  - Kaisa
+  - Kalista
+  - Karma
+  - Karthus
+  - Kassadin
+  - Katarina
+  - Kayle
+  - Kayn
+  - Kennen
+  - Khazix
+  - Kindred
+  - Kled
+  - KogMaw
+  - KSante
+  - Leblanc
+  - LeeSin
+  - Leona
+  - Lillia
+  - Lissandra
+  - Lucian
+  - Lulu
+  - Lux
+  - Malphite
+  - Malzahar
+  - Maokai
+  - MasterYi
+  - Milio
+  - MissFortune
+  - Mordekaiser
+  - Morgana
+  - Naafiri
+  - Nami
+  - Nasus
+  - Nautilus
+  - Neeko
+  - Nidalee
+  - Nilah
+  - Nocturne
+  - Nunu
+  - Olaf
+  - Orianna
+  - Ornn
+  - Pantheon
+  - Poppy
+  - Pyke
+  - Qiyana
+  - Quinn
+  - Rakan
+  - Rammus
+  - RekSai
+  - Rell
+  - Renata
+  - Renekton
+  - Rengar
+  - Riven
+  - Rumble
+  - Ryze
+  - Samira
+  - Sejuani
+  - Senna
+  - Seraphine
+  - Sett
+  - Shaco
+  - Shen
+  - Shyvana
+  - Singed
+  - Sion
+  - Sivir
+  - Skarner
+  - Smolder
+  - Sona
+  - Soraka
+  - Swain
+  - Sylas
+  - Syndra
+  - TahmKench
+  - Taliyah
+  - Talon
+  - Taric
+  - Teemo
+  - Thresh
+  - Tristana
+  - Trundle
+  - Tryndamere
+  - TwistedFate
+  - Twitch
+  - Udyr
+  - Urgot
+  - Varus
+  - Vayne
+  - Veigar
+  - Velkoz
+  - Vex
+  - Vi
+  - Viego
+  - Viktor
+  - Vladimir
+  - Volibear
+  - Warwick
+  - Wukong
+  - Xayah
+  - Xerath
+  - XinZhao
+  - Yasuo
+  - Yone
+  - Yorick
+  - Yuumi
+  - Zac
+  - Zed
+  - Zeri
+  - Ziggs
+  - Zilean
+  - Zoe
+  - Zyra
+
+# Performance Settings
+performance:
+  # Use half precision (FP16) for faster inference on supported GPUs
+  half_precision: false
+
+  # Use TensorRT for optimization (requires NVIDIA GPU)
+  use_tensorrt: false
+
+  # Batch processing size
+  batch_size: 1
+
+  # Number of threads for CPU inference
+  cpu_threads: 4
+
+# Logging Settings
+logging:
+  # Log level (DEBUG, INFO, WARNING, ERROR)
+  level: "INFO"
+
+  # Log to file
+  log_to_file: true
+
+  # Log file path
+  log_file: "deepleague.log"
+
+  # Log format
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Advanced Settings
+advanced:
+  # Custom minimap coordinates for different resolutions
+  minimap_coords_custom:
+    "1920x1080":
+      x1: 1620
+      y1: 780
+      x2: 1920
+      y2: 1080
+    "2560x1440":
+      x1: 2160
+      y1: 1040
+      x2: 2560
+      y2: 1440
+    "3840x2160":
+      x1: 3240
+      y1: 1560
+      x2: 3840
+      y2: 2160
+
+  # Enable experimental features
+  experimental:
+    tracking: false
+    trajectory_prediction: false
+    auto_labeling: false

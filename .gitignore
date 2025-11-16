@@ -1,0 +1,99 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# Training
+runs/
+wandb/
+*.pt
+*.pth
+*.weights
+*.h5
+*.onnx
+trained_*.h5
+yolo.weights
+yolo.cfg
+model_data/*.h5
+
+# Data
+data/
+dataset/
+datasets/
+*.npz
+*.zip
+*.tar.gz
+
+# Output
+output/
+outputs/
+results/
+temp/
+tmp/
+
+# Videos and Images
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.jpg
+*.jpeg
+*.png
+*.gif
+!demo.gif
+!logo.png
+
+# Logs
+*.log
+logs/
+
+# Cache
+.cache/
+*.cache
+
+# OS
+Thumbs.db
+.directory
+
+# Gradio
+flagged/
+gradio_cached_examples/
+
+# Environment
+.env
+.env.local

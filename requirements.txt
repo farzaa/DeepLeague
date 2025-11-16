@@ -1,0 +1,28 @@
+# Core Deep Learning and Computer Vision
+ultralytics>=8.0.0  # YOLOv8/v11 - modern object detection
+torch>=2.0.0  # PyTorch for deep learning
+torchvision>=0.15.0  # Vision utilities for PyTorch
+opencv-python>=4.8.0  # Modern OpenCV for video processing
+
+# Video Processing and Download
+yt-dlp>=2023.11.0  # Modern youtube-dl replacement
+ffmpeg-python>=0.2.0  # Python bindings for ffmpeg
+
+# Data Processing and Visualization
+numpy>=1.24.0  # Numerical computing
+pillow>=10.0.0  # Image processing
+matplotlib>=3.7.0  # Plotting and visualization
+pandas>=2.0.0  # Data analysis
+
+# Utilities
+tqdm>=4.66.0  # Progress bars
+pyyaml>=6.0  # YAML configuration files
+requests>=2.31.0  # HTTP requests
+
+# GUI and Interface
+gradio>=4.0.0  # Modern web-based GUI interface
+streamlit>=1.28.0  # Alternative dashboard interface
+
+# Optional: For advanced features
+tensorboard>=2.15.0  # Training visualization
+albumentations>=1.3.0  # Advanced image augmentation
