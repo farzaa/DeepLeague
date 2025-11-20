@@ -1,0 +1,131 @@
+# DeepLeague 2025 - Model Configurations
+
+# YOLOv11 Model Variants
+yolov11n:
+  name: "YOLOv11 Nano"
+  depth_multiple: 0.33
+  width_multiple: 0.25
+  max_channels: 1024
+  params: "2.6M"
+  flops: "6.5G"
+  speed_cpu: "1.5ms"
+  speed_gpu: "0.9ms"
+
+yolov11s:
+  name: "YOLOv11 Small"
+  depth_multiple: 0.33
+  width_multiple: 0.50
+  max_channels: 1024
+  params: "9.4M"
+  flops: "21.5G"
+  speed_cpu: "2.3ms"
+  speed_gpu: "1.2ms"
+
+yolov11m:
+  name: "YOLOv11 Medium"
+  depth_multiple: 0.67
+  width_multiple: 0.75
+  max_channels: 768
+  params: "20.1M"
+  flops: "68.0G"
+  speed_cpu: "4.8ms"
+  speed_gpu: "2.1ms"
+
+yolov11l:
+  name: "YOLOv11 Large"
+  depth_multiple: 1.0
+  width_multiple: 1.0
+  max_channels: 512
+  params: "25.3M"
+  flops: "86.9G"
+  speed_cpu: "6.2ms"
+  speed_gpu: "2.8ms"
+
+yolov11x:
+  name: "YOLOv11 Extra Large"
+  depth_multiple: 1.0
+  width_multiple: 1.25
+  max_channels: 512
+  params: "56.9M"
+  flops: "194.9G"
+  speed_cpu: "11.3ms"
+  speed_gpu: "4.5ms"
+
+# Ensemble Configuration
+ensemble:
+  enabled: false
+  models:
+    - "yolov11x"
+    - "yolov11l"
+  weights: [0.6, 0.4]
+  fusion_method: "wbf"  # wbf (Weighted Boxes Fusion), nms, soft-nms
+
+# Vision Transformer (Future)
+vit:
+  enabled: false
+  patch_size: 16
+  embed_dim: 768
+  depth: 12
+  num_heads: 12
+  mlp_ratio: 4.0
+
+# Custom Detection Heads
+detection_heads:
+  default:
+    num_classes: 10
+    anchors: null  # Auto-generated
+    stride: [8, 16, 32]
+
+  league_specialized:
+    num_classes: 10
+    use_attention: true
+    use_transformer: false
+
+# Loss Functions
+loss:
+  box_loss: "CIoU"  # IoU, GIoU, DIoU, CIoU
+  cls_loss: "BCE"  # BCE, Focal
+  dfl_loss: true  # Distribution Focal Loss
+
+  # Loss weights
+  box: 7.5
+  cls: 0.5
+  dfl: 1.5
+
+# Post-processing
+postprocess:
+  conf_thres: 0.25
+  iou_thres: 0.45
+  max_det: 300
+  agnostic: false
+  multi_label: false
+
+# Tracking (for video inference)
+tracking:
+  tracker_type: "botsort"  # botsort, bytetrack
+  track_high_thresh: 0.5
+  track_low_thresh: 0.1
+  new_track_thresh: 0.6
+  track_buffer: 30
+  match_thresh: 0.8
+
+# Optimization
+optimization:
+  # Export formats
+  formats:
+    - "pytorch"
+    - "torchscript"
+    - "onnx"
+    - "tensorrt"
+
+  # TensorRT specific
+  tensorrt:
+    workspace: 8  # GB
+    precision: "fp16"  # fp32, fp16, int8
+    dynamic_batch: true
+
+  # ONNX specific
+  onnx:
+    opset: 17
+    dynamic: true
+    simplify: true

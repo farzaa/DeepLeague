@@ -1,0 +1,168 @@
+# DeepLeague 2025 - Global Configuration
+
+# General Settings
+app:
+  name: "DeepLeague 2025"
+  version: "2.0.0"
+  theme: "dark"  # dark, light, auto
+  language: "en"
+
+# Python Backend
+backend:
+  host: "localhost"
+  port: 8000
+  workers: 4
+  log_level: "INFO"
+  reload: false  # Hot reload for development
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://localhost:5173"
+
+# GPU Settings
+gpu:
+  enabled: true
+  device: "cuda:0"  # cuda:0, cuda:1, cpu, mps (for Mac)
+  mixed_precision: true  # AMP (Automatic Mixed Precision)
+  cudnn_benchmark: true
+  deterministic: false  # Set true for reproducibility (slower)
+
+# Training Defaults
+training:
+  # Model
+  model_type: "yolov11x"  # yolov11n, yolov11s, yolov11m, yolov11l, yolov11x
+  image_size: 1280
+  num_classes: 10  # League champions on minimap
+
+  # Hyperparameters
+  batch_size: 16  # auto-adjusted based on GPU memory
+  epochs: 100
+  learning_rate: 0.001
+  weight_decay: 0.0005
+  momentum: 0.937
+  optimizer: "AdamW"  # Adam, AdamW, SGD
+  scheduler: "CosineAnnealingLR"  # CosineAnnealingLR, StepLR, ReduceLROnPlateau
+
+  # Training behavior
+  patience: 15  # Early stopping patience
+  save_period: 10  # Save checkpoint every N epochs
+  val_period: 1  # Validate every N epochs
+  resume: null  # Path to checkpoint to resume from
+
+  # Data augmentation
+  augmentation:
+    enabled: true
+    preset: "medium"  # light, medium, heavy, custom
+    hsv_h: 0.015  # HSV-Hue augmentation
+    hsv_s: 0.7  # HSV-Saturation augmentation
+    hsv_v: 0.4  # HSV-Value augmentation
+    degrees: 0.0  # Rotation (+/- deg)
+    translate: 0.1  # Translation (+/- fraction)
+    scale: 0.5  # Scale (+/- gain)
+    shear: 0.0  # Shear (+/- deg)
+    perspective: 0.0  # Perspective (+/- fraction)
+    flipud: 0.0  # Flip up-down probability
+    fliplr: 0.5  # Flip left-right probability
+    mosaic: 1.0  # Mosaic augmentation probability
+    mixup: 0.0  # MixUp augmentation probability
+
+# Inference Settings
+inference:
+  confidence_threshold: 0.45
+  iou_threshold: 0.45  # NMS IoU threshold
+  max_detections: 300
+  agnostic_nms: false  # Class-agnostic NMS
+  use_tensorrt: false  # Use TensorRT optimization if available
+  half_precision: true  # FP16 inference
+
+  # Real-time specific
+  realtime:
+    fps_limit: 60
+    buffer_size: 1
+    use_tracking: true  # Enable object tracking
+
+# Dataset
+dataset:
+  train_split: 0.80
+  val_split: 0.15
+  test_split: 0.05
+  shuffle: true
+  num_workers: 8
+  pin_memory: true
+  persistent_workers: true
+  prefetch_factor: 2
+
+  # League-specific
+  minimap:
+    # Minimap crop coordinates for 1080p video
+    x: 0
+    y: 780
+    width: 300
+    height: 300
+
+  # Class names (League champions)
+  classes:
+    - "ally_champion"
+    - "enemy_champion"
+    - "ally_tower"
+    - "enemy_tower"
+    - "ally_ward"
+    - "enemy_ward"
+    - "neutral_monster"
+    - "minion_wave"
+    - "jungle_camp"
+    - "objective"
+
+# Logging & Monitoring
+logging:
+  level: "INFO"
+  format: "<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> - <level>{message}</level>"
+
+  wandb:
+    enabled: false
+    project: "deeplague-2025"
+    entity: null  # Your W&B username/team
+    tags: []
+    notes: ""
+
+  tensorboard:
+    enabled: true
+    log_dir: "./logs/tensorboard"
+
+# Cloud Integration (Optional)
+cloud:
+  enabled: false
+  provider: null  # aws, gcp, azure
+  credentials_path: null
+
+  aws:
+    region: "us-west-2"
+    instance_type: "p4d.24xlarge"
+    ami: null
+
+  gcp:
+    zone: "us-central1-a"
+    machine_type: "a2-highgpu-8g"
+
+# Paths
+paths:
+  datasets: "./datasets"
+  models: "./models"
+  checkpoints: "./models/checkpoints"
+  logs: "./logs"
+  cache: "./.cache"
+
+# API Keys (use environment variables in production)
+api_keys:
+  youtube: null  # YouTube Data API key
+  twitch: null  # Twitch API key
+  openai: null  # For future AI assistant features
+
+# Feature Flags
+features:
+  cloud_training: false
+  tensorrt_optimization: false
+  multi_gpu: true
+  distributed_training: false
+  plugin_system: false
+  real_time_overlay: true
+  auto_labeling: false
